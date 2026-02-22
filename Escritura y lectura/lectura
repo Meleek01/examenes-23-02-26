@@ -1,0 +1,95 @@
+package Paco;
+
+// Importamos las librerías necesarias para manejar archivos y XML
+import javax.xml.parsers.DocumentBuilderFactory; // Fábrica para crear el constructor
+import javax.xml.parsers.DocumentBuilder;        // El constructor que parsea el XML
+import org.w3c.dom.Document;                      // Representa el documento XML completo en memoria
+import org.w3c.dom.NodeList;                      // Una lista de nodos (etiquetas)
+import org.w3c.dom.Node;                          // Un nodo genérico
+import org.w3c.dom.Element;                       // Un nodo tipo elemento (etiqueta con datos)
+import java.io.File;                              // Para abrir el archivo físico
+
+public class Principal {
+
+    public static void main(String[] args) {
+        try {
+            // 1. Localizamos el archivo XML en la carpeta raíz del proyecto
+            File archivo = new File("prueba.xml");
+            
+            // 2. Creamos una instancia de la fábrica para poder generar el constructor
+            DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+            
+            // 3. El DocumentBuilder es el "analizador" que leerá el archivo de texto y lo entenderá
+            DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+            
+            // 4. Parseamos el archivo. Aquí Java carga todo el XML en una estructura de "árbol" en memoria
+            Document doc = dBuilder.parse(archivo);
+
+            // 5. "Normalizamos" el XML. Esto elimina espacios vacíos y nodos de texto extraños 
+            // para que la estructura sea limpia y no de errores al leer.
+            doc.getDocumentElement().normalize();
+
+            // 6. Buscamos todas las etiquetas que se llamen <disco> y las metemos en una lista
+            NodeList nList = doc.getElementsByTagName("disco");
+
+            // 7. Empezamos un bucle para recorrer cada uno de los discos encontrados
+            for (int i = 0; i < nList.getLength(); i++) {
+                
+                // Obtenemos el nodo actual de la lista (el disco número i)
+                Node nNode = nList.item(i);
+
+                // Comprobamos que el nodo sea realmente un "Elemento" (una etiqueta XML)
+                if (nNode.getNodeType() == Node.ELEMENT_NODE) {
+                    
+                    // Convertimos el nodo genérico a un Elemento para usar sus funciones especiales
+                    Element e = (Element) nNode;
+
+                    // 8. EXTRAER ATRIBUTOS: Usamos getAttribute para lo que está dentro de la etiqueta <disco id="...">
+                    String id = e.getAttribute("id");
+                    
+                    // 9. EXTRAER TEXTO: Buscamos la etiqueta <titulo>, agarramos la primera que haya (item(0)) 
+                    // y sacamos su contenido de texto.
+                    String titulo = e.getElementsByTagName("titulo").item(0).getTextContent();
+
+                    // 10. LÓGICA PARA EL ARTISTA:
+                    // Como tu XML tiene <grupo> en unos y <interprete> en otros, comprobamos cuál existe
+                    String artista = "";
+                    if (e.getElementsByTagName("grupo").getLength() > 0) {
+                        artista = e.getElementsByTagName("grupo").item(0).getTextContent();
+                    } else if (e.getElementsByTagName("interprete").getLength() > 0) {
+                        artista = e.getElementsByTagName("interprete").item(0).getTextContent();
+                    }
+
+                    // 11. LÓGICA PARA GÉNEROS MÚLTIPLES:
+                    // Creamos otra lista con todas las etiquetas <genero> que haya DENTRO de este disco
+                    NodeList generos = e.getElementsByTagName("genero");
+                    String todosGeneros = "";
+                    // Recorremos todos los géneros y los unimos en un solo String separado por comas
+                    for (int j = 0; j < generos.getLength(); j++) {
+                        todosGeneros += generos.item(j).getTextContent() + (j < generos.getLength() - 1 ? ", " : "");
+                    }
+
+                    // 12. EXTRAER ATRIBUTO DE IMAGEN:
+                    // Buscamos la etiqueta <imagen> y sacamos el valor del atributo "href"
+                    String img = ((Element)e.getElementsByTagName("imagen").item(0)).getAttribute("href");
+                    
+                    // Extraemos la valoración personal
+                    String nota = e.getElementsByTagName("valoracionPersonal").item(0).getTextContent();
+
+                    // 13. IMPRESIÓN: Mostramos los datos limpios en la consola de NetBeans
+                    System.out.println("------------------------------------");
+                    System.out.println("ID: " + id + " | ÁLBUM: " + titulo);
+                    System.out.println("ARTISTA: " + artista);
+                    System.out.println("GÉNEROS: " + todosGeneros);
+                    System.out.println("NOTA: " + nota);
+                    System.out.println("IMAGEN: " + img);
+                }
+            }
+            
+        // Si algo falla (archivo no encontrado, XML mal escrito...), el programa vendrá aquí
+        } catch (Exception e) {
+            System.err.println("Error crítico: " + e.getMessage());
+            e.printStackTrace(); // Imprime el error detallado para saber qué falló
+        }
+    }
+}

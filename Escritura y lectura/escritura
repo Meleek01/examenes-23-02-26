@@ -1,0 +1,74 @@
+package Paco;
+
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+import javax.xml.transform.OutputKeys;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import java.io.File;
+
+public class Escritura {
+
+    public static void main(String[] args) {
+        try {
+            // 1. Necesitamos la fábrica y el constructor para crear un documento vacío
+            DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+            
+            // 2. CREAMOS EL DOCUMENTO VACÍO (el lienzo en blanco)
+            Document doc = dBuilder.newDocument();
+
+            // 3. CREAMOS EL ELEMENTO RAÍZ <coleccion>
+            Element rootElement = doc.createElement("coleccion");
+            doc.appendChild(rootElement); // Lo pegamos al documento
+
+            // 4. CREAMOS UN DISCO (Elemento hijo)
+            Element disco = doc.createElement("disco");
+            rootElement.appendChild(disco);
+            
+            // Ponemos el atributo id="6"
+            disco.setAttribute("id", "6");
+
+            // 5. AÑADIMOS LOS DATOS (Título, Grupo, etc.)
+            // Título
+            Element titulo = doc.createElement("titulo");
+            titulo.appendChild(doc.createTextNode("Midnights")); // El texto que va dentro
+            disco.appendChild(titulo);
+
+            // Interprete
+            Element interprete = doc.createElement("interprete");
+            interprete.appendChild(doc.createTextNode("Taylor Swift"));
+            disco.appendChild(interprete);
+
+            // Valoración
+            Element valoracion = doc.createElement("valoracionPersonal");
+            valoracion.appendChild(doc.createTextNode("9.0/10"));
+            disco.appendChild(valoracion);
+
+            // 6. EL TRANSFORMADOR: Es el que pasa el "dibujo" de memoria al "papel" (archivo)
+            TransformerFactory transformerFactory = TransformerFactory.newInstance();
+            Transformer transformer = transformerFactory.newTransformer();
+            
+            // Propiedad para que el XML no salga todo en una sola línea (que tenga sangría)
+            transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+            transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "4");
+
+            // 7. DEFINIMOS EL ORIGEN Y EL DESTINO
+            DOMSource source = new DOMSource(doc); // El origen es nuestro documento en memoria
+            StreamResult result = new StreamResult(new File("prueba_escritura.xml")); // El destino es el archivo
+
+            // 8. ¡MAGIA! Se realiza la escritura
+            transformer.transform(source, result);
+
+            System.out.println("¡Archivo XML guardado con éxito!");
+
+        } catch (Exception e) {
+            System.err.println("Error al escribir el archivo: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}

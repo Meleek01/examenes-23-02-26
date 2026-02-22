@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coleccion>
+    <disco id="1">
+        <titulo>Take me home</titulo>
+        <grupo>One Direction</grupo>
+        <genero>Pop</genero>
+        <cantidadCanciones>13 (versión estándar), 17 (versión de lujo) o 20 (ExpandedEdition)</cantidadCanciones>
+        <discografica>Syco Music, Columbia Records</discografica>
+        <anyoPublicacion>2012</anyoPublicacion>
+        <imagen href="one-direction.jpg"/>
+        <idioma>Inglés</idioma>
+        <valoracionPersonal>9'7/10</valoracionPersonal>
+    </disco>
+    <disco id="2">
+        <titulo>Saviors</titulo>
+        <grupo>Green Day</grupo>
+        <genero>Punk Rock</genero>
+        <genero>Pop-Punk</genero>
+        <genero>Alternative Rock</genero>
+        <cantidadCanciones>15</cantidadCanciones>
+        <discografica>Reprise Records</discografica>
+        <anyoPublicacion>2024</anyoPublicacion>
+        <imagen href="green-day.webp"/>
+        <idioma>Inglés</idioma>
+        <valoracionPersonal>8.6/10</valoracionPersonal>
+    </disco>
+    <disco id="3">
+        <titulo>PHASES</titulo>
+        <grupo>Chase Atlantic</grupo>
+        <genero>Alternative R&amp;B</genero>
+        <genero>Indie</genero>
+        <genero>Alternative</genero>
+        <cantidadCanciones>12</cantidadCanciones>
+        <discografica>BMG Rights Management (BMG)</discografica>
+        <anyoPublicacion>2019</anyoPublicacion>
+        <imagen href="chase-atlantic.jpg"/>
+        <idioma>Inglés</idioma>
+        <valoracionPersonal>8.9/10</valoracionPersonal>
+    </disco>
+    <disco id="4">
+        <titulo>Immunity</titulo>
+        <interprete>Clairo</interprete>
+        <genero>Electropop</genero>
+        <genero>Indie Pop</genero>
+        <genero>Lo-fi</genero>
+        <genero>Indie Rock</genero>
+        <cantidadCanciones>11</cantidadCanciones>
+        <discografica>Fader Label</discografica>
+        <anyoPublicacion>2019</anyoPublicacion>
+        <imagen href="clairo.jfif"/>
+        <idioma>Inglés</idioma>
+        <valoracionPersonal>9.3/10</valoracionPersonal>
+    </disco>
+    <disco id="5">
+        <titulo>1989 (Taylor's version)</titulo>
+        <interprete>Taylor Swift</interprete>
+        <genero>Synth-pop</genero>
+        <cantidadCanciones> 21</cantidadCanciones>
+        <discografica>Republic Records</discografica>
+        <anyoPublicacion>2023</anyoPublicacion>
+        <imagen href="taylor-swift.jpg"/>
+        <idioma>Inglés</idioma>
+        <valoracionPersonal>8.5/10</valoracionPersonal>
+    </disco>
+</coleccion>
